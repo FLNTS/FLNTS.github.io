@@ -1,4 +1,4 @@
-/* Поведение памяток: темы, анимации, свайпы, прогресс, лайтбокс. Модель JS не пишет — всё здесь. */
+/* Поведение разборов: темы, анимации, свайпы, прогресс, лайтбокс. Модель JS не пишет — всё здесь. */
 (function () {
   var THEMES = [["wood", "Классика"], ["neon", "Неон"], ["gzhel", "Гжель"], ["comic", "Комикс"]];
   var KEY = "guide-theme";
@@ -29,7 +29,7 @@
 
   function setTheme(t, save) {
     body.setAttribute("data-theme", t);
-    document.querySelectorAll(".switch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
+    document.querySelectorAll(".switch button, #themeSwitch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
     if (save) store(false, t);
     playHeroes();
   }
@@ -45,7 +45,15 @@
   THEMES.forEach(function (x) {
     var b = document.createElement("button"); b.type = "button"; b.dataset.t = x[0]; b.textContent = x[1]; sw.appendChild(b);
   });
-  if (!locked) { body.appendChild(sw); body.appendChild(btn); }
+  // на главной — заметный ряд кнопок вместо маленькой «Аа»
+  var inline = document.getElementById("themeSwitch");
+  if (inline && !locked) {
+    inline.innerHTML = '<span class="theme-inline-l">Оформление</span>';
+    THEMES.forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.dataset.t = x[0]; b.textContent = x[1]; inline.appendChild(b);
+    });
+    inline.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setTheme(b.dataset.t, true); });
+  } else if (!locked) { body.appendChild(sw); body.appendChild(btn); }
   btn.addEventListener("click", function () { sw.classList.toggle("open"); });
   sw.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { setTheme(b.dataset.t, true); sw.classList.remove("open"); } });
 

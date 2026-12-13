@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Памятки альянса · Tiles Survive</title>
+<title>Разборы альянса · Tiles Survive</title>
 <meta name="description" content="Как качаться, что покупать, как играть на ивентах — от опытных игроков альянса.">
 <link rel="stylesheet" href="assets/theme.css">
 </head>
-<body data-theme="wood">
+<body data-theme="gzhel">
 <main>
-  <h1 class="site-title">Памятки альянса</h1>
+  <h1 class="site-title">Разборы альянса</h1>
   <p class="site-sub">Tiles Survive: прокачка, покупки, пачки, ивенты — коротко и от своих.</p>
-  <input class="search" id="q" type="search" placeholder="Поиск по памяткам">
+  <div id="themeSwitch" class="theme-inline" role="group" aria-label="Оформление"></div>
+  <input class="search" id="q" type="search" placeholder="Поиск по разборам">
   <div class="cat-chips" id="chips"></div>
   <div id="list"><p class="site-sub">Загрузка…</p></div>
 </main>
@@ -22,7 +23,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function fmt(ts) { return new Date(ts).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }); }
   function render() {
-    // разделы берём из самих памяток: свои разделы авторов появляются автоматически, самые наполненные — первыми
+    // разделы берём из самих разборов: свои разделы авторов появляются автоматически, самые наполненные — первыми
     var count = {}; guides.forEach(function (g) { count[g.category] = (count[g.category] || 0) + 1; });
     var cats = ["Все"].concat(Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b, "ru"); }));
     chips.innerHTML = cats.map(function (c) {

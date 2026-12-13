@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "path": "pokupki/ldshop-donat-cherez-igru",
+  "title": "В LDShop бери донат через игру",
+  "category": "Покупки",
+  "summary": "Как зайти в LDShop и выбрать донат через игру вместо более дорогого пополнения кошелька по UID.",
+  "author": "alekstimch",
+  "created": 1797183916811,
+  "updated": 1797183916811
+ }
+]

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Памятки альянса · Tiles Survive</title>
+<meta name="description" content="Как качаться, что покупать, как играть на ивентах — от опытных игроков альянса.">
+<link rel="stylesheet" href="assets/theme.css">
+</head>
+<body data-theme="wood">
+<main>
+  <h1 class="site-title">Памятки альянса</h1>
+  <p class="site-sub">Tiles Survive: прокачка, покупки, пачки, ивенты — коротко и от своих.</p>
+  <input class="search" id="q" type="search" placeholder="Поиск по памяткам">
+  <div class="cat-chips" id="chips"></div>
+  <div id="list"><p class="site-sub">Загрузка…</p></div>
+</main>
+<script>
+(function () {
+  var list = document.getElementById("list"), chips = document.getElementById("chips"), q = document.getElementById("q");
+  var guides = [], cat = "Все";
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(ts) { return new Date(ts).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }); }
+  function render() {
+    // разделы берём из самих памяток: свои разделы авторов появляются автоматически, самые наполненные — первыми
+    var count = {}; guides.forEach(function (g) { count[g.category] = (count[g.category] || 0) + 1; });
+    var cats = ["Все"].concat(Object.keys(count).sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b, "ru"); }));
+    chips.innerHTML = cats.map(function (c) {
+      return '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + "</button>";
+    }).join("");
+    var t = q.value.trim().toLowerCase();
+    var items = guides.filter(function (g) {
+      return (cat === "Все" || g.category === cat) && (!t || (g.title + " " + g.summary + " " + g.author).toLowerCase().indexOf(t) >= 0);
+    });
+    list.innerHTML = items.length ? items.map(function (g) {
+      return '<a class="panel entry" href="' + encodeURI(g.path) + '/"><div class="t">' + esc(g.title) + "</div>" +
+        (g.summary ? '<div class="s">' + esc(g.summary) + "</div>" : "") +
+        '<div class="m">' + esc(g.category) + " · " + esc(g.author) + " · " + fmt(g.updated) + "</div></a>";
+    }).join("") : '<p class="site-sub">Пока пусто.</p>';
+  }
+  fetch("guides.json?ts=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    guides = d.sort(function (a, b) { return b.updated - a.updated; }); render();
+  }).catch(function () { list.innerHTML = '<p class="site-sub">Не удалось загрузить список.</p>'; });
+  q.addEventListener("input", render);
+  chips.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { cat = b.dataset.c; render(); } });
+})();
+</script>
+<script src="assets/theme.js"></script>
+</body>
+</html>

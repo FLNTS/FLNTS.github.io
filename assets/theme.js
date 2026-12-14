@@ -48,7 +48,7 @@
   // на главной — заметный ряд кнопок вместо маленькой «Аа»
   var inline = document.getElementById("themeSwitch");
   if (inline && !locked) {
-    inline.innerHTML = '<span class="theme-inline-l">Оформление</span>';
+    inline.innerHTML = "";
     THEMES.forEach(function (x) {
       var b = document.createElement("button"); b.type = "button"; b.dataset.t = x[0]; b.textContent = x[1]; inline.appendChild(b);
     });
@@ -56,6 +56,37 @@
   } else if (!locked) { body.appendChild(sw); body.appendChild(btn); }
   btn.addEventListener("click", function () { sw.classList.toggle("open"); });
   sw.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { setTheme(b.dataset.t, true); sw.classList.remove("open"); } });
+
+  // «Поделиться»: в разборе — этим разбором, на главной — всем сайтом. В превью автора не показываем.
+  var main = document.querySelector("main");
+  if (main && !locked) {
+    var isIndex = !!document.getElementById("list"); // главная
+    var url = location.href.split("#")[0].split("?")[0];
+    var h1 = document.querySelector("h1");
+    var title = isIndex ? document.title : (h1 ? h1.textContent.trim() : document.title);
+    var md = document.querySelector('meta[name="description"]');
+    var text = title + (md && md.content && !isIndex ? " — " + md.content : "");
+    var bar = document.createElement("div");
+    bar.className = "share";
+    bar.innerHTML = '<span class="share-l">' + (isIndex ? "Поделиться сайтом" : "Поделиться разбором") + '</span>' +
+      '<a class="share-b tgb" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text) + '">В Telegram</a>' +
+      '<button type="button" class="share-b" data-copy>Скопировать ссылку</button>' +
+      (navigator.share ? '<button type="button" class="share-b" data-native>Ещё…</button>' : "");
+    var foot = main.querySelector("footer");
+    if (isIndex) main.appendChild(bar); else main.insertBefore(bar, foot || null);
+    bar.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-native")) { navigator.share({ title: title, text: text, url: url }).catch(function () {}); return; }
+      copy(url, function (ok) { b.textContent = ok ? "Ссылка скопирована ✓" : url; setTimeout(function () { b.textContent = "Скопировать ссылку"; }, 2500); });
+    });
+  }
+  function copy(s, cb) {
+    function legacy() {
+      var t = document.createElement("textarea"); t.value = s; t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} t.remove(); cb(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { cb(true); }, legacy); else legacy();
+  }
 
   if (!reduce) body.classList.add("fx");
   var saved = locked ? null : store(true);

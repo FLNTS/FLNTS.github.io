@@ -170,6 +170,12 @@ a.entry .m{font-size:12px;color:var(--muted);margin-top:6px}
 .site-title{color:var(--title-on-bg);font:var(--head-w,800) 26px/1.15 var(--head-font);margin:6px 0 4px}
 .site-sub{color:var(--muted-on-bg);margin:0 0 18px;font-size:14px}
 
+/* --- поделиться --- */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 10px;padding:14px;border-radius:var(--chip-radius,12px);background:var(--chip-bg);border:var(--chip-bd)}
+.share-l{width:100%;font:700 14px var(--body-font);color:var(--chip-ink,var(--ink))}
+.share-b{flex:1 1 auto;text-align:center;text-decoration:none;border:var(--chip-bd);background:transparent;color:var(--chip-ink,var(--ink));border-radius:var(--chip-radius,12px);padding:9px 12px;font:700 14px var(--body-font);cursor:pointer}
+.share-b.tgb{background:var(--btn);color:var(--btn-ink);border:var(--btn-bd)}
+
 /* --- переключатель оформления на главной --- */
 .theme-inline{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
 .theme-inline-l{font-size:13px;color:var(--muted-on-bg);margin-right:4px}

@@ -29,7 +29,7 @@
 
   function setTheme(t, save) {
     body.setAttribute("data-theme", t);
-    document.querySelectorAll(".switch button, #themeSwitch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
+    document.querySelectorAll("#themeSwitch button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
     if (save) store(false, t);
     playHeroes();
   }
@@ -37,25 +37,21 @@
   // превью автора: тема зафиксирована, переключателя нет
   var locked = body.hasAttribute("data-theme-lock");
 
-  // переключатель тем
-  var btn = document.createElement("button");
-  btn.className = "theme-btn"; btn.type = "button"; btn.textContent = "Аа"; btn.setAttribute("aria-label", "Оформление");
-  var sw = document.createElement("nav");
-  sw.className = "switch"; sw.setAttribute("aria-label", "Оформление");
-  THEMES.forEach(function (x) {
-    var b = document.createElement("button"); b.type = "button"; b.dataset.t = x[0]; b.textContent = x[1]; sw.appendChild(b);
-  });
-  // на главной — заметный ряд кнопок вместо маленькой «Аа»
-  var inline = document.getElementById("themeSwitch");
-  if (inline && !locked) {
+  // переключатель тем — ряд кнопок в самом верху страницы, и на главной, и в каждом разборе
+  var topMain = document.querySelector("main");
+  if (!locked && topMain) {
+    var inline = document.getElementById("themeSwitch");
+    if (!inline) {
+      inline = document.createElement("nav");
+      inline.id = "themeSwitch"; inline.className = "theme-inline"; inline.setAttribute("aria-label", "Оформление");
+      topMain.insertBefore(inline, topMain.firstChild);
+    }
     inline.innerHTML = "";
     THEMES.forEach(function (x) {
       var b = document.createElement("button"); b.type = "button"; b.dataset.t = x[0]; b.textContent = x[1]; inline.appendChild(b);
     });
     inline.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setTheme(b.dataset.t, true); });
-  } else if (!locked) { body.appendChild(sw); body.appendChild(btn); }
-  btn.addEventListener("click", function () { sw.classList.toggle("open"); });
-  sw.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { setTheme(b.dataset.t, true); sw.classList.remove("open"); } });
+  }
 
   // «Поделиться»: в разборе — этим разбором, на главной — всем сайтом. В превью автора не показываем.
   var main = document.querySelector("main");

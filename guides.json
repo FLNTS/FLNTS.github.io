@@ -1,5 +1,14 @@
 [
  {
+  "path": "pokupki/ldshop-donat",
+  "title": "Симба донатит через LDShop",
+  "category": "Покупки",
+  "summary": "2000 точек примерно за 1 470 ₽ вместо 1 800 ₽: донат через игру на LDShop, по шагам.",
+  "author": "Evil_Babka",
+  "created": 1797242250973,
+  "updated": 1797242250973
+ },
+ {
   "path": "pokupki/ldshop-donat-cherez-igru",
   "title": "Симба донатит",
   "category": "Покупки",
